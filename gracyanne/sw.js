@@ -1,5 +1,5 @@
 const cachePrefix = `portfolio:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v2`;
+const cacheName = `${cachePrefix}v3`;
 const assets = ["./", "./style.css", "./app.js", "./manifest.webmanifest", "./treino.jpg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(assets)));
