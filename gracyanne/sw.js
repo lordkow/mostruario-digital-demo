@@ -1,6 +1,6 @@
 const cachePrefix = `portfolio:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v3`;
-const assets = ["./", "./style.css", "./app.js", "./manifest.webmanifest", "./treino.jpg", "./icon-192.png", "./icon-512.png"];
+const cacheName = `${cachePrefix}v4`;
+const assets = ["./", "./index.html", "./treina-comigo.html", "./prato-da-gracy.html", "./gracy-responde.html", "./style.css", "./app.js", "./manifest.webmanifest", "./treino.jpg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(assets)));
 });
@@ -13,7 +13,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(() => caches.open(cacheName).then((cache) => cache.match("./"))));
+    event.respondWith(fetch(request).catch(() => caches.open(cacheName).then(async (cache) => (await cache.match(request, { ignoreSearch: true })) ?? cache.match("./"))));
     return;
   }
   event.respondWith(caches.open(cacheName).then(async (cache) => (await cache.match(request)) ?? fetch(request)));
