@@ -51,3 +51,10 @@ h3 { font-size:clamp(1.9rem,4vw,3rem) }
  .hero-photo { min-height:clamp(15rem,70vw,25rem) }
  .split { gap:1.2rem }
 }
+.channel-links { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem }
+.contact-panel { align-items:center; background:var(--paper); border:1px solid var(--line); padding:clamp(1rem,4.5vw,4rem) }
+.contact-panel h2 { font-size:clamp(2rem,5.2vw,4.5rem); overflow-wrap:anywhere }
+.contact-panel .button { width:fit-content; max-width:100%; overflow-wrap:anywhere; display:inline-block }
+@media (prefers-reduced-motion: no-preference) {
+ html { scroll-behavior:smooth }
+}
